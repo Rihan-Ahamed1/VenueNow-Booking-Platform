@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Davanagere Hall Booking</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="hero-section">
+    <div class="container">
+      <h1>Book Your Perfect Venue in Davanagere</h1>
+      <p>Find and book the best halls for any event, instantly.</p>
+    </div>
+  </header>
+  
+  <main class="page" id="main-content">
+    <div class="container">
+    
+      <section class="section">
+        <div class="section-header--row">
+          <h2>List of halls</h2>
+          <div class="controls">
+            <input type="date" id="searchDate" />
+            <button class="btn btn-primary" id="searchButton">Search Availability</button>
+          </div>
+        </div>
+        <p class="muted" id="searchHelp"></p>
+        <div id="results"></div>
+        <div id="hall-list" class="hall-list grid"></div>
+      </section>
+
+      <section class="section" id="add-booking-section">
+        <div class="booking-form-card">
+          <h2 style="text-align: center; margin-bottom: 20px;">Quick Book a Venue</h2>
+          <div class="message-container" id="booking-message"></div>
+          <div class="form-row">
+            <div class="control">
+              <label for="hallSelect" class="label">Choose Hall</label>
+              <select id="hallSelect"></select>
+            </div>
+            <div class="control">
+              <label for="bookingDate" class="label">Date</label>
+              <input type="date" id="bookingDate" />
+            </div>
+          </div>
+          <div style="margin-top: 20px;">
+            <label class="label" style="text-align: center; display: block;">Extra Services</label>
+            <div class="services-wrap">
+              <ul class="services">
+                <li><label class="chip"><input type="checkbox" value="Catering" class="serviceCheckbox"> Catering</label></li>
+                <li><label class="chip"><input type="checkbox" value="Decoration" class="serviceCheckbox"> Decoration</label></li>
+                <li><label class="chip"><input type="checkbox" value="Music" class="serviceCheckbox"> Music</label></li>
+                <li><label class="chip"><input type="checkbox" value="Photography" class="serviceCheckbox"> Photography</label></li>
+              </ul>
+            </div>
+          </div>
+          <div style="text-align: center;">
+            <button class="btn btn-primary btn-submit" id="addBookingButton">Add Booking</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="your-bookings-section">
+        <h2>Your Bookings</h2>
+        <div class="controls">
+          <button class="btn btn-ghost" id="refreshButton">Refresh List</button>
+          <button class="btn btn-danger" id="cancelAllButton">Cancel All Bookings</button>
+        </div>
+        <div class="message-container" id="bookings-message"></div>
+        <div class="table-wrap">
+          <table id="bookings-table">
+            <thead>
+              <tr>
+                <th>Hall Name</th>
+                <th>Date</th>
+                <th>Services</th>
+                <th>Price</th>
+                <th>Payment Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+      
+    </div>
+  </main>
+  
+  <section id="hall-details-page">
+    <div class="container">
+      <button class="btn btn-ghost" onclick="showMainPage()">← Back to Halls</button>
+      <div id="hall-detail-content" class="booking-form-card" style="margin-top: 20px;"></div>
+    </div>
+  </section>
+
+  <section id="payment-page">
+    <div class="container">
+      <div class="booking-form-card">
+        <h2 style="text-align: center;">Complete Your Payment</h2>
+        <div class="message-container" id="payment-message"></div>
+        <div class="notice">
+          <p><strong>Hall:</strong> <span id="pay-hall-name"></span></p>
+          <p><strong>Date:</strong> <span id="pay-date"></span></p>
+          <p style="font-size: 1.2em; font-weight: 600;"><strong>Amount:</strong> <span id="pay-amount"></span></p>
+        </div>
+        
+        <div id="payment-methods-section">
+          <h3 style="text-align: center; margin-top: 20px;">Select Payment Method</h3>
+          <div class="controls" style="margin-top: 10px;">
+            <button class="btn btn-primary" id="pay-upi-button">Pay with UPI</button>
+            <button class="btn btn-primary" id="pay-card-button">Pay with Card</button>
+            <button class="btn btn-primary" id="pay-cash-button">Pay with Cash</button>
+          </div>
+        </div>
+
+        <div id="qr-code-section" style="display: none; text-align: center; margin-top: 30px;">
+          <h3 style="color: var(--primary-700);">Scan to Pay</h3>
+          
+          <img src="images/halls_gpay.jpeg" alt="Scan to Pay" style="width: 250px; height: 250px; object-fit: cover; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); margin: 15px auto; border: 4px solid var(--primary-600);">
+          
+          <p class="muted">Scan the QR code above using any app (GPay, PhonePe, Paytm).<br>Once your payment is successful, click the button below to verify.</p>
+          <button class="btn" id="confirm-payment-button" style="background: #10b981; color: white; border: none; padding: 14px 30px; font-size: 1.1rem; border-radius: 8px; margin-top: 15px; box-shadow: 0 4px 6px rgba(16, 185, 129, 0.3);">I Have Paid ✅</button>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+          <button class="btn btn-ghost" onclick="showMainPage()">Cancel Transaction</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin-bottom: 5px; font-weight: 600;">
+        📞 Customer Support: 
+        <a href="tel:720419981" style="color: inherit; text-decoration: none;">720419981</a>
+      </p>
+      <p style="margin-top: 5px; margin-bottom: 10px;">
+        📧 Email: 
+        <a href="mailto:rihan123@gmail.com" style="color: inherit; text-decoration: none;">rihan123@gmail.com</a>
+      </p>
+      <p style="margin-top: 10px; font-size: 0.85em;">
+        &copy; 2026 Davanagere Hall Booking. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
